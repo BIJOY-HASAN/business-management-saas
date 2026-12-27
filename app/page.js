@@ -1,5 +1,8 @@
-import Sidebar from "../components/Sidebar";
-import StatCard from "../components/StatCard";
+import Header from "@/components/Header";
+import LowStockProducts from "@/components/LowStockProducts";
+import RecentSales from "@/components/RecentSales";
+import Sidebar from "@/components/Sidebar";
+import StatCard from "@/components/StatCard";
 
 const dashboardStats = [
   { title: "Total Sales", value: "৳ 50,000" },
@@ -13,19 +16,31 @@ export default function Home() {
     <div className="flex min-h-screen bg-gray-100">
       <Sidebar />
 
-      <main className="flex-1 p-8">
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+      <div className="flex-1">
+        <Header />
 
-        <p className="mt-2 text-gray-600">
-          Welcome to your Business Management System.
-        </p>
+        <main className="p-8">
+          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
 
-        <section className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {dashboardStats.map((item) => (
-            <StatCard key={item.title} title={item.title} value={item.value} />
-          ))}
-        </section>
-      </main>
+          <p className="mt-2 text-gray-600">
+            Welcome to your Business Management System.
+          </p>
+
+          <section className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {dashboardStats.map((item) => (
+              <StatCard
+                key={item.title}
+                title={item.title}
+                value={item.value}
+              />
+            ))}
+          </section>
+
+          <RecentSales />
+
+          <LowStockProducts />
+        </main>
+      </div>
     </div>
   );
 }
