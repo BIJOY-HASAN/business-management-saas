@@ -1,8 +1,8 @@
-import Header from "@/components/Header";
-import LowStockProducts from "@/components/LowStockProducts";
-import RecentSales from "@/components/RecentSales";
-import Sidebar from "@/components/Sidebar";
-import StatCard from "@/components/StatCard";
+import Header from "../components/Header";
+import LowStockProducts from "../components/LowStockProducts";
+import RecentSales from "../components/RecentSales";
+import Sidebar from "../components/Sidebar";
+import StatCard from "../components/StatCard";
 
 const dashboardStats = [
   { title: "Total Sales", value: "৳ 50,000" },
