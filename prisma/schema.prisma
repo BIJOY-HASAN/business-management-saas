@@ -31,6 +31,8 @@ model Organization {
 
   members  OrganizationMember[]
   branches Branch[]
+  categories Category[]
+  products Product[]
 }
 
 model OrganizationMember {
@@ -86,6 +88,50 @@ model MemberBranchAccess {
   @@unique([organizationMemberId, branchId])
   @@index([organizationId])
   @@index([branchId])
+}
+
+model Category {
+  id             String   @id @default(uuid())
+  organizationId String
+  name           String
+  description    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, name])
+  @@unique([id, organizationId])
+  @@index([organizationId])
+  products Product[]
+}
+
+model Product {
+  id             String   @id @default(uuid())
+  organizationId String
+  categoryId     String
+
+  name        String
+  sku         String
+  barcode     String?
+  description String?
+
+  costPrice    Decimal @default(0) @db.Decimal(12, 2)
+  sellingPrice Decimal @db.Decimal(12, 2)
+
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  category Category @relation(fields: [categoryId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@unique([organizationId, sku])
+  @@unique([organizationId, barcode])
+  @@unique([id, organizationId])
+  @@index([organizationId])
+  @@index([categoryId, organizationId])
 }
 
 
