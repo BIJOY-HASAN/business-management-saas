@@ -35,6 +35,8 @@ model Organization {
   products Product[]
   branchProducts BranchProduct[]
   stockMovements StockMovement[]
+  customers Customer[]
+  suppliers Supplier[]
 }
 
 model OrganizationMember {
@@ -188,6 +190,42 @@ model StockMovement {
   @@index([organizationId, branchId, createdAt])
   @@index([productId, organizationId])
   @@index([branchId, productId, createdAt])
+}
+
+model Customer {
+  id             String   @id @default(uuid())
+  organizationId String
+
+  name    String
+  phone   String?
+  email   String?
+  address String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, phone])
+  @@index([organizationId])
+}
+
+model Supplier {
+  id             String   @id @default(uuid())
+  organizationId String
+
+  name    String
+  phone   String?
+  email   String?
+  address String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, phone])
+  @@index([organizationId])
 }
 
 
